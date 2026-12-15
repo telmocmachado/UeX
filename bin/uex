@@ -1,6 +1,21 @@
 #!/usr/bin/env bash
 set -euo pipefail
 [[ $EUID -ne 0 ]] || { echo "Do not run uex as root." >&2; exit 1; }
+shortcut() {
+    local distro="${WSL_DISTRO_NAME:-}" user script
+    user=$(id -un)
+    [[ $distro =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]] || { echo "WSL distribution name unavailable or unsupported; run from the original WSL terminal." >&2; return 1; }
+    command -v powershell.exe >/dev/null && command -v wslpath >/dev/null || { echo "Windows interoperability unavailable." >&2; return 1; }
+    script=$(wslpath -w /usr/local/share/uex/Create-Shortcut.ps1)
+    local args=()
+    if [[ ${1:-} == remove ]]; then args+=(-Remove); fi
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$script" -Distribution "$distro" -LinuxUser "$user" "${args[@]}"
+}
+# Shortcut management does not acquire the graphical session lock.
+case "${1:-}" in
+    --shortcut) shortcut; exit ;;
+    --remove-shortcut) shortcut remove; exit ;;
+esac
 state="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/uex"
 [[ -d "$(dirname "$state")" && -O "$(dirname "$state")" ]] || { echo "User runtime directory unavailable." >&2; exit 1; }
 umask 077
@@ -69,6 +84,6 @@ case "${1:---win}" in
         pgrep -a -u "$(id -u)" -x xfce4-session || true
         ;;
     --version) echo "UeX 0.1.0-dev" ;;
-    --help|-h) echo "Usage: uex [--win|--full|--stop|--restart|--status|--doctor|--version|--help]" ;;
+    --help|-h) echo "Usage: uex [--win|--full|--stop|--restart|--status|--doctor|--version|--shortcut|--remove-shortcut|--help]" ;;
     *) echo "Unknown option. Use uex --help." >&2; exit 2 ;;
 esac

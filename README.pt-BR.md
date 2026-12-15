@@ -31,3 +31,7 @@ uex --stop
 - [Contribuições](CONTRIBUTING.md)
 
 Licença do código: [MIT](LICENSE). Marcas e imagens de terceiros não são automaticamente abrangidas.
+
+## Atalhos no Windows (experimental)
+
+No terminal original do WSL, após a instalação, execute `uex --shortcut` para criar atalhos de janela, tela cheia e encerramento para a distribuição e o usuário Linux atuais. Execute `uex --remove-shortcut` antes de desinstalar. A interoperabilidade com Windows deve estar habilitada. A criação de atalhos ainda aguarda validação prática; use nomes de distribuição com letras ASCII, números, pontos, sublinhados ou hífens.

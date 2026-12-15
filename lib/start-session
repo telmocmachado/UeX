@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Invoked by the launcher via sudo; installed in a root-owned directory.
+set -euo pipefail
+[[ $EUID -eq 0 && ${SUDO_UID:-0} != 0 && -n ${SUDO_USER:-} ]] || { echo "Run through uex as a normal user." >&2; exit 1; }
+[[ $(id -u "$SUDO_USER") == "$SUDO_UID" ]] || exit 1
+home=$(getent passwd "$SUDO_USER" | cut -d: -f6)
+[[ -n "$home" ]] || exit 1
+mount --make-rprivate /
+mount -t tmpfs -o mode=1777,size=1M,nosuid,nodev,noexec tmpfs /tmp/.X11-unix
+exec runuser -u "$SUDO_USER" -- env -i \
+ HOME="$home" USER="$SUDO_USER" LOGNAME="$SUDO_USER" \
+ PATH=/usr/local/bin:/usr/bin:/bin \
+ XDG_RUNTIME_DIR="/run/user/$SUDO_UID" \
+ PULSE_SERVER=unix:/mnt/wslg/PulseServer \
+ LANG=C.UTF-8 \
+ /usr/bin/tigervncserver :2 -localhost yes -geometry 1920x1080 -depth 24 \
+ -desktop 'UeX - Ubuntu Experience for Windows' \
+ -xstartup /usr/local/share/uex/xstartup

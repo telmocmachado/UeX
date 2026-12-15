@@ -35,3 +35,7 @@ Licença do código: [MIT](LICENSE). Marcas e imagens de terceiros não são aut
 ## Atalhos no Windows (experimental)
 
 No terminal original do WSL, após a instalação, execute `uex --shortcut` para criar atalhos de janela, tela cheia e encerramento para a distribuição e o usuário Linux atuais. Execute `uex --remove-shortcut` antes de desinstalar. A interoperabilidade com Windows deve estar habilitada. A criação de atalhos ainda aguarda validação prática; use nomes de distribuição com letras ASCII, números, pontos, sublinhados ou hífens.
+
+## Compatibilidade experimental com Linux Mint
+
+Esta branch aceita Linux Mint com `ID_LIKE` contendo `ubuntu`. A versão experimental 0.3.0-dev-mint ainda exige testes de instalação, sessão gráfica e integração com Windows. LMDE não está incluído. A branch main permanece inalterada.

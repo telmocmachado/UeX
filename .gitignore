@@ -1,0 +1,23 @@
+# Local state and secrets
+.env
+.env.*
+!.env.example
+*.log
+*.pid
+*.sock
+*.key
+*.pem
+passwd
+.Xauthority
+.config/
+logs/
+backup/
+backups/
+diagnostics/
+*Diagnostico*.txt
+__pycache__/
+.venv/
+dist/
+build/
+.DS_Store
+Thumbs.db

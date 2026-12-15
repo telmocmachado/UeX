@@ -9,7 +9,7 @@ for file in bin/uex lib/start-session config/xstartup; do
     [[ -f "$src/$file" ]] || { echo "Missing $file"; exit 1; }
 done
 sudo apt-get update
-sudo apt-get install --no-install-recommends xfce4 tigervnc-standalone-server tigervnc-viewer dbus-x11 x11-utils xauth util-linux iproute2
+sudo apt-get install --no-install-recommends xfce4 tigervnc-standalone-server tigervnc-tools tigervnc-viewer dbus-x11 x11-utils xauth util-linux iproute2
 sudo install -d -m 755 /usr/local/lib/uex /usr/local/share/uex
 sudo install -m 755 "$src/lib/start-session" /usr/local/lib/uex/start-session
 sudo install -m 755 "$src/config/xstartup" /usr/local/share/uex/xstartup

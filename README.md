@@ -36,3 +36,7 @@ uex --stop
 ## License
 
 The project code is licensed under the [MIT License](LICENSE). Third-party software, trademarks and artwork retain their respective rights. UeX is an independent project, not an official Ubuntu, Microsoft or Kali Linux product.
+
+## Windows shortcuts (experimental)
+
+From the original WSL terminal after installation, run `uex --shortcut` to create Desktop, Fullscreen and Stop shortcuts for the current distribution and Linux user. Run `uex --remove-shortcut` before uninstalling to remove those shortcuts. Windows interoperability must be enabled. Shortcut creation is pending runtime validation; use distribution names containing ASCII letters, digits, dots, underscores or hyphens.

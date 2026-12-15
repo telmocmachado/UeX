@@ -83,7 +83,7 @@ case "${1:---win}" in
         ss -H -ltn 'sport = :5902' || true
         pgrep -a -u "$(id -u)" -x xfce4-session || true
         ;;
-    --version) echo "UeX 0.1.0-dev" ;;
+    --version) echo "UeX 0.3.0-dev-mint" ;;
     --help|-h) echo "Usage: uex [--win|--full|--stop|--restart|--status|--doctor|--version|--shortcut|--remove-shortcut|--help]" ;;
     *) echo "Unknown option. Use uex --help." >&2; exit 2 ;;
 esac

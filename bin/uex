@@ -1,0 +1,73 @@
+#!/usr/bin/env bash
+set -euo pipefail
+[[ $EUID -ne 0 ]] || { echo "Do not run uex as root." >&2; exit 1; }
+state="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/uex"
+[[ -d "$(dirname "$state")" && -O "$(dirname "$state")" ]] || { echo "User runtime directory unavailable." >&2; exit 1; }
+umask 077
+mkdir -p "$state"
+exec 9>"$state/lock"
+flock 9
+owned() {
+    [[ -r "$state/session" ]] || return 1
+    read -r pid birth < "$state/session" || return 1
+    [[ $pid =~ ^[0-9]+$ && $birth =~ ^[0-9]+$ && -O "/proc/$pid" ]] || return 1
+    [[ $(cat "/proc/$pid/comm" 2>/dev/null) == Xtigervnc ]] || return 1
+    [[ $(awk '{print $22}' "/proc/$pid/stat" 2>/dev/null) == "$birth" ]] || return 1
+    tr '\0' '\n' < "/proc/$pid/cmdline" | grep -qx -- ':2' || return 1
+}
+port_used() { [[ -n $(ss -H -ltn 'sport = :5902') ]]; }
+start() {
+    if owned; then return; fi
+    if port_used || pgrep -u "$(id -u)" -x xfce4-session >/dev/null; then
+        echo "Existing VNC port or XFCE session detected. Close the manual session first." >&2
+        return 1
+    fi
+    if [[ ! -s "$HOME/.config/tigervnc/passwd" ]]; then tigervncpasswd; fi
+    touch "$HOME/.Xauthority"
+    chmod 600 "$HOME/.Xauthority"
+    sudo unshare --mount --propagation private /usr/local/lib/uex/start-session
+    local p
+    for p in $(pgrep -u "$(id -u)" -x Xtigervnc || true); do
+        if tr '\0' '\n' < "/proc/$p/cmdline" | grep -qx -- ':2'; then
+            printf '%s %s\n' "$p" "$(awk '{print $22}' "/proc/$p/stat")" > "$state/session"
+            return
+        fi
+    done
+    echo "Could not identify the new VNC process." >&2
+    return 1
+}
+stop() {
+    if owned; then
+        kill -TERM "$pid"
+        for ((i=0;i<50;i++)); do
+            if ! owned; then break; fi
+            sleep .2
+        done
+        if owned; then echo "Session did not stop; inspect manually." >&2; return 1; fi
+    fi
+    rm -f "$state/session"
+}
+view() {
+    DISPLAY=:0 xdpyinfo >/dev/null 2>&1 || { echo "WSLg display :0 is unavailable." >&2; return 1; }
+    start
+    flock -u 9
+    exec 9>&-
+    exec env DISPLAY=:0 xtigervncviewer "$@" -passwd "$HOME/.config/tigervnc/passwd" 127.0.0.1:2
+}
+case "${1:---win}" in
+    --win) view ;;
+    --full) view -FullScreen ;;
+    --stop) stop ;;
+    --restart) stop; view ;;
+    --status) if owned; then echo "UeX running (PID $pid, port 5902)"; else echo "No tracked UeX session."; fi ;;
+    --doctor)
+        echo "Kernel: $(uname -r)"
+        findmnt /tmp/.X11-unix || true
+        if DISPLAY=:0 xdpyinfo >/dev/null 2>&1; then echo "WSLg: OK"; else echo "WSLg: unavailable"; fi
+        ss -H -ltn 'sport = :5902' || true
+        pgrep -a -u "$(id -u)" -x xfce4-session || true
+        ;;
+    --version) echo "UeX 0.1.0-dev" ;;
+    --help|-h) echo "Usage: uex [--win|--full|--stop|--restart|--status|--doctor|--version|--help]" ;;
+    *) echo "Unknown option. Use uex --help." >&2; exit 2 ;;
+esac

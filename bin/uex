@@ -17,15 +17,16 @@ owned() {
 }
 port_used() { [[ -n $(ss -H -ltn 'sport = :5902') ]]; }
 start() {
-    if owned; then return; fi
+    if owned; then return 0; fi
     if port_used || pgrep -u "$(id -u)" -x xfce4-session >/dev/null; then
         echo "Existing VNC port or XFCE session detected. Close the manual session first." >&2
         return 1
     fi
     if [[ ! -s "$HOME/.config/tigervnc/passwd" ]]; then tigervncpasswd; fi
+    [[ -s "$HOME/.config/tigervnc/passwd" ]] || { echo "VNC password file not found." >&2; return 1; }
     touch "$HOME/.Xauthority"
     chmod 600 "$HOME/.Xauthority"
-    sudo unshare --mount --propagation private /usr/local/lib/uex/start-session
+    sudo unshare --mount --propagation private /usr/local/lib/uex/start-session 9>&-
     local p
     for p in $(pgrep -u "$(id -u)" -x Xtigervnc || true); do
         if tr '\0' '\n' < "/proc/$p/cmdline" | grep -qx -- ':2'; then

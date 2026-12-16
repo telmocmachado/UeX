@@ -2,40 +2,42 @@
 
 [English](README.md)
 
-O UeX é um projeto experimental para abrir um desktop XFCE completo do Ubuntu sobre o Windows, utilizando WSL2 e TigerVNC, sem substituir o WSLg.
+O UeX abre um desktop XFCE no Windows utilizando WSL2 e TigerVNC, preservando o WSLg nativo.
 
-**Estado: pré-alpha (0.1.0 em desenvolvimento).** A prova de conceito funciona em um notebook com Ubuntu 26.04.1 LTS; o instalador e o comando UeX ainda não foram publicados.
+**Estado: 0.3.0-alpha — experimental, não destinado à produção.** Testes funcionais manuais foram aprovados no Ubuntu 26.04 e no Linux Mint 27 baseado no Ubuntu, em um único equipamento. A versão consolidada ainda exige teste de regressão em instalação limpa.
 
-## Objetivos
-- Instalação simples e reproduzível, com dependências mínimas.
-- Modos janela e tela cheia, com atalhos opcionais no Windows.
-- Servidor VNC restrito ao localhost e desktop executado sem privilégios de root.
-- Isolamento dos sockets X11 por namespace de montagem privado.
-- Preservação do WSLg, de outras distribuições e das configurações do usuário.
-- Personalização opcional VTA Edition, separada do núcleo.
+## Instalação
 
-## Uso previsto (ainda indisponível)
+Requer WSL2 com WSLg, usuário Linux normal com acesso sudo e Ubuntu ou Linux Mint baseado no Ubuntu. LMDE não é suportado. Outras versões ainda não foram validadas. Baixe e extraia o código-fonte e execute:
+
 ```bash
+bash tests/check-syntax.sh
 bash install.sh
+uex --doctor
 uex --win
-uex --full
-uex --status
-uex --stop
 ```
 
-## Documentação
+A primeira inicialização poderá solicitar senha VNC e autenticação sudo. Use também `uex --full`, `uex --stop`, `uex --restart`, `uex --status` e `uex --help`.
+
+## Integração com Windows
+
+No terminal original do WSL, execute `uex --shortcut` para criar atalhos de janela, tela cheia e encerramento por distribuição e usuário. A interoperabilidade com Windows deve estar habilitada. Os nomes de distribuição aceitam letras ASCII, números, pontos, sublinhados e hífens. A remoção automática é uma falha conhecida; remova manualmente os atalhos correspondentes se necessário.
+
+## Validação e limitações
+
+- [Validação Ubuntu](docs/VALIDATION-UBUNTU.md)
+- [Validação Linux Mint](docs/VALIDATION-LINUX-MINT.md)
+- [Problemas conhecidos](docs/KNOWN-ISSUES.md)
 - [Arquitetura](docs/ARCHITECTURE.md)
 - [Diagnóstico](docs/TROUBLESHOOTING.md)
 - [Planejamento](ROADMAP.md)
 - [Histórico](CHANGELOG.md)
 - [Contribuições](CONTRIBUTING.md)
 
-Licença do código: [MIT](LICENSE). Marcas e imagens de terceiros não são automaticamente abrangidas.
+Áudio, vídeo, microfone pelo navegador e área de transferência bidirecional foram testados manualmente. Vídeo fluido até 1440p, com leves travamentos em 2160p. A renderização VNC é por software; a aceleração nativa do WSLg é independente. Recomenda-se uma sessão VNC por vez (porta fixa 5902). Chrome e imagens VTA não estão incluídos. Utilize imagens de distribuição confiáveis.
 
-## Atalhos no Windows (experimental)
+Para desinstalar, encerre o UeX e execute `bash uninstall.sh` na pasta do código-fonte. Configurações pessoais e pacotes da distribuição são preservados; confira os atalhos Windows manualmente.
 
-No terminal original do WSL, após a instalação, execute `uex --shortcut` para criar atalhos de janela, tela cheia e encerramento para a distribuição e o usuário Linux atuais. Execute `uex --remove-shortcut` antes de desinstalar. A interoperabilidade com Windows deve estar habilitada. A criação de atalhos ainda aguarda validação prática; use nomes de distribuição com letras ASCII, números, pontos, sublinhados ou hífens.
+## Licença
 
-## Compatibilidade experimental com Linux Mint
-
-Esta branch aceita Linux Mint com `ID_LIKE` contendo `ubuntu`. A versão experimental 0.3.0-dev-mint ainda exige testes de instalação, sessão gráfica e integração com Windows. LMDE não está incluído. A branch main permanece inalterada.
+[MIT](LICENSE). Software, marcas e imagens de terceiros mantêm seus respectivos direitos. O UeX é independente e não é produto oficial do Ubuntu, Linux Mint, Microsoft ou Kali Linux.

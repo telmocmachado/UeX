@@ -2,41 +2,42 @@
 
 [Português (Brasil)](README.pt-BR.md)
 
-UeX is an experimental project for launching a complete Ubuntu XFCE desktop on Windows through WSL2 and TigerVNC, while preserving WSLg.
+UeX launches an XFCE desktop on Windows using WSL2 and TigerVNC, preserving native WSLg.
 
-**Status: pre-alpha — 0.1.0 in development.** A manual proof of concept has been demonstrated on Ubuntu 26.04.1 LTS. The installer, launcher and Windows shortcuts are not yet available.
+**Status: 0.3.0-alpha — experimental, not production-ready.** Manual functional tests passed on Ubuntu 26.04 and Ubuntu-based Linux Mint 27, on one test system. The consolidated build still requires a fresh-install regression test.
 
-## Goals
+## Installation
 
-- Minimal, reproducible installation.
-- Windowed and fullscreen desktop modes.
-- Private mount namespace for VNC X11 sockets, preserving WSLg.
-- Local-only authenticated VNC and an unprivileged desktop session.
-- Optional Windows desktop and Start menu shortcuts.
-- Optional VTA Edition artwork, separate from the core.
-
-## Planned usage (not available yet)
+Requires WSL2 with WSLg, a normal Linux user with sudo access, and Ubuntu or Ubuntu-based Linux Mint. LMDE is not supported. Other versions are unvalidated. Download and extract the source archive, then run:
 
 ```bash
+bash tests/check-syntax.sh
 bash install.sh
+uex --doctor
 uex --win
-uex --full
-uex --status
-uex --stop
 ```
 
-## Documentation
+The first launch may ask for a VNC password and sudo authentication. Use `uex --full`, `uex --stop`, `uex --restart`, `uex --status` and `uex --help` as needed.
 
+## Windows integration
+
+From the original WSL terminal, run `uex --shortcut` to create per-distribution, per-user Desktop, Fullscreen and Stop shortcuts. Windows interoperability must be enabled. Names currently accept ASCII letters, digits, dots, underscores and hyphens (Linux user names follow the script's validation). Shortcut removal is a known issue; remove the corresponding shortcuts manually if necessary.
+
+## Validation and limitations
+
+- [Ubuntu validation](docs/VALIDATION-UBUNTU.md)
+- [Linux Mint validation](docs/VALIDATION-LINUX-MINT.md)
+- [Known issues](docs/KNOWN-ISSUES.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Troubleshooting](docs/TROUBLESHOOTING.md)
 - [Roadmap](ROADMAP.md)
 - [Changelog](CHANGELOG.md)
 - [Contributing](CONTRIBUTING.md)
 
+Audio, video, browser microphone and bidirectional clipboard were manually tested. Video was smooth through 1440p, with minor stuttering at 2160p. VNC rendering is software-based; native WSLg GPU acceleration is separate. One VNC session at a time is recommended (fixed port 5902). Chrome and VTA artwork are not bundled. Use trusted distribution images.
+
+To uninstall, stop UeX and run `bash uninstall.sh` from the extracted source. User settings and installed distribution packages are retained; check Windows shortcuts manually.
+
 ## License
 
-The project code is licensed under the [MIT License](LICENSE). Third-party software, trademarks and artwork retain their respective rights. UeX is an independent project, not an official Ubuntu, Microsoft or Kali Linux product.
-
-## Windows shortcuts (experimental)
-
-From the original WSL terminal after installation, run `uex --shortcut` to create Desktop, Fullscreen and Stop shortcuts for the current distribution and Linux user. Run `uex --remove-shortcut` before uninstalling to remove those shortcuts. Windows interoperability must be enabled. Shortcut creation is pending runtime validation; use distribution names containing ASCII letters, digits, dots, underscores or hyphens.
+[MIT](LICENSE). Third-party software, trademarks and artwork retain their respective rights. UeX is independent and is not an official Ubuntu, Linux Mint, Microsoft or Kali Linux product.

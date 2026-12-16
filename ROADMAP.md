@@ -7,7 +7,7 @@
 - [x] Windows shortcut creation and coexistence validation.
 - [x] Consolidate development branches and record known limitations.
 - [ ] Fresh-install and uninstall regression tests of the consolidated build.
-- [ ] Publish alpha prerelease and tag.
+- [x] Publish alpha prerelease and tag ([v0.3.0-alpha](https://github.com/telmocmachado/UeX/releases/tag/v0.3.0-alpha), 2026-12-16).
 
 ## Later milestones
 

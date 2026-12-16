@@ -1,21 +1,24 @@
 # Roadmap
 
-## 0.1.0-alpha — initial reproducible prototype
-- [x] Create private repository and MIT license.
-- [x] Demonstrate XFCE/TigerVNC desktop on WSL2.
-- [x] Demonstrate private mount namespace approach.
-- [ ] Implement minimal dependency installer and safe uninstall.
-- [ ] Implement uex --win, --full, --stop, --restart, --status, --doctor, --version, --help.
-- [ ] Prevent duplicate sessions; track only UeX-owned processes.
-- [ ] Resolve notification activation and validate input, audio and clipboard.
-- [ ] Create Windows desktop/Start menu shortcuts.
-- [ ] Validate reboot, repeat installation, clean Ubuntu installation and coexistence with Kali.
-- [ ] Document supported versions, limitations and rollback.
+## 0.3.0-alpha
+
+- [x] Ubuntu and Ubuntu-based Mint compatibility implementation.
+- [x] Manual desktop, lifecycle, multimedia and clipboard validation on the tested systems.
+- [x] Windows shortcut creation and coexistence validation.
+- [x] Consolidate development branches and record known limitations.
+- [ ] Fresh-install and uninstall regression tests of the consolidated build.
+- [ ] Publish alpha prerelease and tag.
 
 ## Later milestones
-- Optional VTA Edition and original UeX visual identity.
-- Broader Ubuntu/Windows compatibility matrix.
-- Automated tests and release packaging.
-- Public release after review of security, licensing and personal/institutional data.
+
+- BUG-003: reliable shortcut removal.
+- BUG-004: preserve distribution identity within UeX.
+- BUG-005: investigate invisible cursor.
+- BUG-006: isolate notification daemon activation.
+- AUDIO-001: investigate command-line microphone recording.
+- GPU-001: investigate optional hardware acceleration.
+- MULTI-001: dynamic display/port allocation.
+- Wider distribution compatibility, automated testing, original visual identity and release packaging.
+- Public availability after security, licensing and sensitive-data review.
 
 Milestones are proposals, not release commitments.
